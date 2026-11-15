@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生まれ日のタイプ</title>
+<meta name="description" content="生年月日を入れるだけで、あなたの生まれ日のタイプ（四柱推命の日干）がわかります。全部で10タイプ。仕事の四柱推命｜シン">
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fffdf8; --ink:#1f2433; --sub:#626a7a;
+    --line:#ddd8cc; --main:#25345a; --gold:#a8843a; --on:#fbf8f1;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){ --bg:#141824; --card:#1d2233; --ink:#eceef4; --sub:#a3aabb; --line:#2f364a; --main:#8fa3d6; --gold:#d2b26a; --on:#141824; }
+  }
+  :root[data-theme="dark"]{ --bg:#141824; --card:#1d2233; --ink:#eceef4; --sub:#a3aabb; --line:#2f364a; --main:#8fa3d6; --gold:#d2b26a; --on:#141824; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.8;
+    font-family:"Hiragino Sans","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 16px 64px}
+  header{text-align:center;padding:8px 0 0}
+  .seal{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;
+    background:var(--main);color:var(--on);font-size:1.4rem;margin-bottom:10px;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+  h1{font-size:1.45rem;margin:0 0 6px;letter-spacing:.04em}
+  header p{margin:0;color:var(--sub);font-size:.92rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+  label{display:block;font-size:.92rem;color:var(--sub);margin-bottom:8px}
+  
+  .ymd{display:flex;align-items:center;gap:6px}
+  .ymd input{flex:1 1 0;min-width:0;font:inherit;font-size:1.15rem;padding:12px 8px;text-align:center;
+    border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+  .ymd input#y{flex:1.6 1 0}
+  .ymd span{color:var(--sub);font-size:.95rem;flex:0 0 auto}
+  .err{margin:10px 0 0;color:#b4462f;font-size:.9rem;min-height:1.2em}
+  button{width:100%;margin-top:12px;font:inherit;font-size:1.05rem;padding:13px;border:0;border-radius:8px;
+    background:var(--main);color:var(--on);cursor:pointer;letter-spacing:.08em}
+  button:hover{opacity:.9}
+  .note{color:var(--sub);font-size:.86rem;margin:12px 0 0}
+  .out{display:none}
+  .out.on{display:block}
+  .kan{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+  .kan .big{font-size:3.2rem;line-height:1;width:80px;height:80px;display:grid;place-items:center;border-radius:12px;
+    background:var(--main);color:var(--on);flex:0 0 auto;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+  .kan .name{font-size:1.7rem;letter-spacing:.04em;font-weight:600}
+  .kan .meta{color:var(--sub);font-size:.88rem}
+  .lead{margin:0 0 12px}
+  .box{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(168,132,58,.08);font-size:.94rem}
+  .box b{color:var(--gold)}
+  .cta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.94rem}
+  .cta a{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:8px;
+    border:1px solid var(--main);color:var(--main);text-decoration:none}
+  .cta a:hover{background:var(--main);color:var(--on)}
+  h2{font-size:1.02rem;margin:30px 0 8px;letter-spacing:.04em}
+  .list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+  .list li{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:.9rem;background:var(--card)}
+  .list li.me{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+  .list span{color:var(--sub);font-size:.8rem}
+  .faq p{margin:0 0 10px;font-size:.92rem}
+  .faq b{display:block}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:.8rem;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="seal">干</div>
+  <h1>生まれ日のタイプを調べる</h1>
+  <p>生年月日を入れるだけ。生まれた時間はわからなくて大丈夫です。<br>四柱推命では、このタイプを「日干（にっかん）」と呼びます。</p>
+</header>
+
+<div class="card">
+  <label for="y">生年月日</label>
+  <div class="ymd">
+    <input id="y" inputmode="numeric" maxlength="4" placeholder="1990" aria-label="生まれた年">
+    <span>年</span>
+    <input id="m" inputmode="numeric" maxlength="2" placeholder="1" aria-label="生まれた月">
+    <span>月</span>
+    <input id="d" inputmode="numeric" maxlength="2" placeholder="20" aria-label="生まれた日">
+    <span>日</span>
+  </div>
+  <p class="err" id="err"></p>
+  <button id="go">タイプを出す</button>
+  <p class="note">入力した生年月日は、どこにも送られません。この画面の中だけで計算しています。</p>
+</div>
+
+<div class="card out" id="out">
+  <div class="kan">
+    <div class="big" id="k"></div>
+    <div>
+      <div class="name" id="t"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+  <p class="lead" id="lead"></p>
+  <div class="box" id="nenkan"></div>
+  <div class="cta">
+    生まれ日のタイプは、入口のひとつです。<br>
+    生年月日の全体から、仕事の悩みを一緒に整理する無料鑑定は、XのプロフィールのLINEから受け付けています（週2件まで・四柱推命は学習中です）。
+    <a id="line" href="#" target="_blank" rel="noopener">LINEで無料鑑定を申し込む</a>
+  </div>
+</div>
+
+<h2>タイプは全部で10種類</h2>
+<ul class="list" id="all"></ul>
+
+<h2>よくある質問</h2>
+<div class="faq">
+  <p><b>生まれ年の干支（午年など）とは違うの？</b>違います。生まれ年の字は「周りから見えやすい姿」。生まれ日の字は、あなたの芯にあたります。</p>
+  <p><b>夜11時〜0時に生まれた人は？</b>この時間の生まれは、占う人によって次の日の字で見ることがあります。気になる方は、次の日の日付でも出してみてください。</p>
+  <p><b>生まれた時間はいらないの？</b>タイプは生年月日だけで決まります。時間がわかると見られることが少し増えますが、タイプは変わりません。</p>
+</div>
+
+<footer>
+  結果は、性質や能力を決めつけるものではなく、成果を約束するものでもありません。
+  採用・評価・配置などの判断には使わないでください。<br>
+  タイプは生年月日から計算しています（1930〜2035年に対応）。<br>
+  仕事の四柱推命｜シン@運命実行家
+</footer>
+</div>
+
+<script>
+
+const TENKAN = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const YOMI   = ["きのえ","きのと","ひのえ","ひのと","つちのえ","つちのと","かのえ","かのと","みずのえ","みずのと"];
+const GOGYO  = ["木","木","火","火","土","土","金","金","水","水"];
+const INYO   = ["陽","陰"];
+const BASE   = Date.UTC(1900,0,1);           // 1900/1/1 = 甲（万年暦照合済み）
+function nikkan(y,m,d){
+  const diff = Math.round((Date.UTC(y,m-1,d) - BASE)/86400000);
+  return ((diff+10)%10+10)%10;
+}
+
+const TYPE = {
+  "甲":{t:"大きな木", lead:"まっすぐ上に伸びる木。筋道を立てて進めるのが得意で、任されると力が出やすい人です。"},
+  "乙":{t:"草花",     lead:"まわりに合わせてしなやかに伸びる草花。人と人をつなぎながら、形にしていくのが得意な人です。"},
+  "丙":{t:"太陽",     lead:"まわりを明るく照らす太陽。場の空気を動かしやすく、面白がってもらえると力が出やすい人です。"},
+  "丁":{t:"灯火",     lead:"手元を照らす灯火。近くの人をよく見て、じっくり温めるのが得意な人です。"},
+  "戊":{t:"山",       lead:"どっしり構える山。まわりの拠りどころになりやすく、腰を据えて守るのが得意な人です。"},
+  "己":{t:"田畑",     lead:"種を育てる田畑。人や仕事を育てるのが得意で、頼まれごとが集まりやすい人です。"},
+  "庚":{t:"鉄",       lead:"鍛えて形になる鉄。決めて進める力があり、役割がはっきりしていると力が出やすい人です。"},
+  "辛":{t:"宝石",     lead:"磨かれて光る宝石。細かい違いに気づけて、丁寧な仕事で信頼されやすい人です。"},
+  "壬":{t:"海",       lead:"大きく流れる海。広く見渡して動けて、自由に任されると力が出やすい人です。"},
+  "癸":{t:"雨",       lead:"静かにしみこむ雨。人の気持ちや小さな変化に気づきやすい人です。"}
+};
+
+const LINE_URL = "";
+
+const $ = id => document.getElementById(id);
+
+
+["y","m","d"].forEach((id, n, all) => {
+  const el = $(id);
+  el.addEventListener("input", () => {
+    el.value = el.value.replace(/[^0-9]/g, "");
+    $("err").textContent = "";
+    const full = id === "y" ? 4 : 2;
+    if (el.value.length >= full && n < all.length - 1) $(all[n + 1]).focus();
+  });
+  el.addEventListener("keydown", e => { if (e.key === "Enter") show(); });
+});
+
+
+function nenkanOf(y,m,d){
+  const yy = (m < 2 || (m === 2 && d <= 3)) ? y - 1 : y;
+  return TENKAN[((yy - 4) % 10 + 10) % 10];
+}
+
+function show(){
+  const y = +$("y").value, m = +$("m").value, d = +$("d").value;
+  const err = msg => { $("err").textContent = msg; };
+  if (!$("y").value || !$("m").value || !$("d").value) {
+    err("年・月・日をすべて入れてください。");
+    (!$("y").value ? $("y") : !$("m").value ? $("m") : $("d")).focus();
+    return;
+  }
+  if (y < 1930 || y > 2035) { err("年は1930〜2035で入れてください。"); $("y").focus(); return; }
+  
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+    err("その日付は存在しないようです。もう一度確かめてください。");
+    $("m").focus(); return;
+  }
+  const i = nikkan(y,m,d), kan = TENKAN[i];
+  $("k").textContent = kan;
+  $("t").textContent = TYPE[kan].t + "の人";
+  $("meta").textContent = `生まれ日の字　${kan}（${YOMI[i]}）`;
+  $("lead").textContent = TYPE[kan].lead;
+
+  
+  const nk = nenkanOf(y,m,d);
+  const near = (m === 2 && d >= 3 && d <= 5) ? "（2月4日前後の生まれは、年の字が前の年になることがあります）" : "";
+  $("nenkan").innerHTML = nk === kan
+    ? `生まれ年の字も <b>${nk}</b> で、たまたま生まれ日の字と同じです。${near}`
+    : `生まれ年の字は <b>${nk}</b>。これは「周りから見えやすい姿」で、あなたの芯（生まれ日の字）は <b>${kan}</b> です。${near}`;
+
+  const a = $("line");
+  if (LINE_URL) { a.href = LINE_URL; a.style.display = ""; } else { a.style.display = "none"; }
+
+  document.querySelectorAll("#all li").forEach((li, n) => li.classList.toggle("me", n === i));
+  $("out").classList.add("on");
+  $("out").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("go").addEventListener("click", show);
+
+$("all").innerHTML = TENKAN.map((k,i) =>
+  `<li><b>${k}</b> ${TYPE[k].t}<br><span>${YOMI[i]}</span></li>`).join("");
+</script>
+</body>
+</html>
