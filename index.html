@@ -123,6 +123,8 @@
 
 const TENKAN = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
 const YOMI   = ["きのえ","きのと","ひのえ","ひのと","つちのえ","つちのと","かのえ","かのと","みずのえ","みずのと"];
+const ETO    = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const ANIMAL = ["ねずみ","うし","とら","うさぎ","たつ","へび","うま","ひつじ","さる","とり","いぬ","いのしし"];
 const GOGYO  = ["木","木","火","火","土","土","金","金","水","水"];
 const INYO   = ["陽","陰"];
 const BASE   = Date.UTC(1900,0,1);           // 1900/1/1 = 甲（万年暦照合済み）
@@ -184,7 +186,8 @@ function show(){
   const i = nikkan(y,m,d), kan = TENKAN[i];
   $("k").textContent = kan;
   $("t").textContent = TYPE[kan].t + "の人";
-  $("meta").textContent = `生まれ日の字　${kan}（${YOMI[i]}）`;
+  const z = (Math.round((Date.UTC(y,m-1,d) - BASE)/86400000) % 12 + 22) % 12;  
+  $("meta").innerHTML = `生まれ日の字　${kan}（${YOMI[i]}）<br>生まれ日の干支　${kan}${ETO[z]}（動物は${ETO[z]}・${ANIMAL[z]}）`;
   $("lead").textContent = TYPE[kan].lead;
 
   
